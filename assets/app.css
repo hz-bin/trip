@@ -1,0 +1,3906 @@
+/* 基础重置（等价于 Tailwind v4 preflight，用于导出站点独立运行） */
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+html,
+:host {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  -webkit-tap-highlight-color: transparent;
+}
+
+hr {
+  height: 0;
+  color: inherit;
+  border-top-width: 1px;
+}
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+a {
+  color: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+}
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 1em;
+}
+
+small {
+  font-size: 80%;
+}
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+table {
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+}
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  vertical-align: middle;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+optgroup,
+textarea,
+::file-selector-button {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+  background-color: transparent;
+  opacity: 1;
+}
+
+::placeholder {
+  opacity: 1;
+  color: color-mix(in oklab, currentcolor 50%, transparent);
+}
+
+textarea {
+  resize: vertical;
+}
+
+button,
+input:where([type="button"], [type="reset"], [type="submit"]),
+::file-selector-button {
+  appearance: button;
+}
+
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none !important;
+}
+
+/* ============================================================
+   TravelMap Design Tokens（唯一配色/尺寸来源）
+   依据：design_img/交互稿说明.md §1
+   ============================================================ */
+:root {
+  /* 表面 */
+  --bg-page: #f5f6f8;
+  --surface-panel: #ffffff;
+  --border: #e4e7eb;
+  --border-strong: #d5dae0;
+  --overlay: rgba(20, 27, 38, 0.45);
+
+  /* 品牌 */
+  --primary: #0e9f8a;
+  --primary-tint: #e4f5f1;
+  --primary-dark: #0b7c6c;
+
+  /* 语义 */
+  --success: #1fa97a;
+  --warning: #d99a2b;
+  --error: #d64545;
+  --text: #1b232c;
+  --muted: #6e7a88;
+  --disabled: #afb7c1;
+
+  /* 路线线型（六类） */
+  --route-road: #4a6fa5;
+  --route-train: #d98a2b;
+  --route-plane: #7c5cc4;
+  --route-ferry: #2e8fa6;
+
+  /* 地图底图色（浅色矢量） */
+  --map-land: #edf0ec;
+  --map-road: #ffffff;
+  --map-water: #cfe3ea;
+
+  /* 形状与阴影 */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 18px rgba(16, 24, 40, 0.1);
+  --shadow-sm: 0 2px 8px rgba(16, 24, 40, 0.08);
+
+  /* 兼容旧变量名（逐步弃用） */
+  --bg: var(--bg-page);
+  --surface: var(--surface-panel);
+  --surface-2: #f3f5f7;
+  --fg: var(--text);
+  --fg-muted: var(--muted);
+  --accent: var(--primary);
+  --accent-strong: var(--primary-dark);
+  --accent-soft: var(--primary-tint);
+  --accent-fg: #ffffff;
+  --danger: var(--error);
+  --danger-soft: #fdeaea;
+  --shadow-lg: var(--shadow);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text);
+  font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--primary-dark);
+}
+
+/* ---- 表单 ---- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.label {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+}
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.input,
+.select,
+.textarea {
+  width: 100%;
+  background: var(--surface-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--muted);
+}
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(14, 159, 138, 0.14);
+}
+.input.has-error {
+  border-color: var(--error);
+}
+.textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+/* ---- 按钮 ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+  padding: 9px 16px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s, color 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+.btn-ghost {
+  background: var(--surface-panel);
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+.btn-soft {
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+}
+.btn-soft:hover:not(:disabled) {
+  background: #d4efe9;
+}
+.btn-danger {
+  background: var(--surface-panel);
+  border-color: var(--border);
+  color: var(--error);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: #f0c4c4;
+}
+.btn-danger-solid {
+  background: var(--error);
+  color: #fff;
+}
+.btn-danger-solid:hover:not(:disabled) {
+  background: #c23a3a;
+}
+.btn-sm {
+  padding: 5px 11px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+.btn-block {
+  width: 100%;
+}
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+}
+.btn-text {
+  background: transparent;
+  border: 0;
+  color: var(--primary-dark);
+  padding: 4px 6px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.btn-text.danger {
+  color: var(--error);
+}
+.btn-text:hover {
+  background: var(--surface-2);
+}
+
+/* 分段控件：选中项为主色实心胶囊 */
+.segmented {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 3px;
+}
+.segmented button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+.segmented button:hover {
+  color: var(--text);
+}
+.segmented button.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* 分段按钮（表单用）：选中项浅绿底 + 主色描边 */
+.segment-choice {
+  display: flex;
+  gap: 8px;
+}
+.segment-choice button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+.segment-choice button.active {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+}
+
+/* ---- 卡片与浮层 ---- */
+.card {
+  background: var(--surface-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+.modal {
+  background: var(--surface-panel);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.modal-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 浮在地图上的面板（抽屉） */
+.drawer {
+  position: absolute;
+  background: var(--surface-panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 胶囊导航 / 顶栏 */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface-panel);
+  border-radius: 999px;
+  padding: 5px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* 轻提示 */
+.toast-wrap {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+}
+.toast {
+  background: var(--surface-panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-width: 220px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+}
+.toast.error {
+  border-left-color: var(--error);
+}
+
+.muted {
+  color: var(--muted);
+}
+.error-text {
+  color: var(--error);
+  font-size: 13px;
+}
+.ok-text {
+  color: var(--success);
+  font-size: 13px;
+}
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+/* 药丸/标签 */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.chip.primary {
+  background: var(--primary-tint);
+  border-color: transparent;
+  color: var(--primary-dark);
+}
+.chip.warning {
+  background: #fbf1de;
+  border-color: transparent;
+  color: #a9781d;
+}
+
+/* ---- 地图标记：四态 + 分类图标 + 右上角序号 ---- */
+/* 地图选点模式：鼠标悬停地图区域显示十字光标（两种底图统一） */
+.map-pick-mode,
+.map-pick-mode .maplibregl-canvas-container,
+.map-pick-mode .maplibregl-canvas,
+.map-pick-mode canvas,
+.map-pick-mode .amap-container,
+.map-pick-mode .amap-maps,
+.map-pick-mode .amap-maps-container {
+  cursor: crosshair !important;
+}
+
+.pin {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--primary);
+  color: var(--primary-dark);
+  box-shadow: 0 2px 6px rgba(16, 24, 40, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.12s;
+  /* 随地图缩放分档缩小（--pin-scale 由地图组件按缩放级别写入容器），全局视角下避免点位拥挤 */
+  transform: scale(var(--pin-scale, 1));
+}
+.pin:hover {
+  transform: scale(calc(var(--pin-scale, 1) * 1.08));
+}
+.pin-num {
+  position: absolute;
+  top: -7px;
+  right: -8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* 地点名称标注（图层菜单「显示地点名称」）：固定尺寸容器保证标记锚点不变 */.pin-wrap {
+  position: relative;
+  width: 30px;
+  height: 30px;
+}
+.pin-temp-wrap {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+.pin-name {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .pin-name {
+    max-width: 150px;
+    font-size: 11px;
+  }
+}
+/* 已去：主色实心 */
+.pin.visited {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+/* 选中：主色实心 + 白色光晕环 */
+.pin.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  opacity: 1;
+  box-shadow: 0 0 0 4px #ffffff, 0 0 0 7px rgba(14, 159, 138, 0.32), 0 2px 6px rgba(16, 24, 40, 0.25);
+  transform: scale(calc(var(--pin-scale, 1) * 1.06));
+}
+.pin.selected .pin-num {
+  background: var(--primary-dark);
+}
+
+/* 筛选未命中：淡化（交互稿 S09 ⑥） */
+.pin.faded {
+  opacity: 0.28;
+  filter: grayscale(0.85);
+}
+.pin.faded.selected {
+  opacity: 0.55;
+}
+
+/* 缩放圆点档（容器 data-zoom-tier="min"，见 lib/config/zoom-tiers.ts）：
+   点位缩成一个实心圆点，不再显示序号；已去 / 选中仍靠颜色与光晕区分。
+   圆点直径由 --pin-dot-size 决定（min 档 1px） */
+[data-zoom-tier] .pin {
+  width: var(--pin-dot-size, 10px);
+  height: var(--pin-dot-size, 10px);
+  border-width: 0;
+  box-shadow: none;
+  font-size: 0;
+  transform: none;
+}
+[data-zoom-tier] .pin:hover {
+  transform: scale(1.3);
+}
+[data-zoom-tier] .pin.visited,
+[data-zoom-tier] .pin.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+[data-zoom-tier] .pin.selected {
+  box-shadow: 0 0 0 1px #ffffff, 0 0 0 2px rgba(14, 159, 138, 0.32);
+}
+[data-zoom-tier] .pin-num {
+  display: none;
+}
+/* 圆点档下仍允许按需显示地点名称（图层菜单「显示地点名称」）：
+   1px 圆点在 .pin-wrap 内居中，名称贴近圆点下方，避免相对 30px 容器偏移过远 */
+[data-zoom-tier] .pin-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-zoom-tier] .pin-name {
+  top: calc(50% + 7px);
+}
+
+/* 路线中点标签（交互稿 S07 ②） */
+.route-mid-label {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--primary-dark);
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+  transform: translateY(-2px);
+}
+
+/* 飞机航线中点方向箭头：实心三角，中轴骑在弧线上（线穿过三角中心），指向行进方向。
+   clip-path 画三角，颜色由内联 background 覆盖；rotate 围绕盒中心 = 三角几何中心 */
+.route-plane-arrow {
+  width: 7px;
+  height: 14px;
+  pointer-events: none;
+  /* 底 7 高 14 的细长等腰三角（2:1），比等边更像方向指针 */
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--primary);
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.9));
+}
+
+/* 新建路线的绘制动画光点 */
+.route-anim-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 4px rgba(14, 159, 138, 0.28), 0 2px 6px rgba(16, 24, 40, 0.3);
+  pointer-events: none;
+}
+
+/* 地图选点的临时标记 */
+.pin-pick {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(14, 159, 138, 0.25);
+  border: 3px solid var(--primary);
+  box-sizing: border-box;
+  box-shadow: 0 0 0 5px rgba(14, 159, 138, 0.18), 0 2px 6px rgba(16, 24, 40, 0.3);
+}
+
+/* 选点预览标记（搜索候选/地图选点）：固定尺寸容器 + 名称标签 */
+.pin-pick-wrap {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+.pin-pick-wrap .pin-pick {
+  position: absolute;
+  inset: 0;
+}
+.pin-pick-label {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-dark);
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+
+/* 列表行 */
+.row-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-panel);
+  margin-bottom: 6px;
+  cursor: grab;
+  box-sizing: border-box;
+  max-width: 100%;
+  transition: border-color 0.15s, background 0.15s;
+}
+.row-item:hover {
+  border-color: var(--border-strong);
+}
+.row-item.dragging {
+  opacity: 0.4;
+}
+.row-item.active {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 14px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.day-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 14px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.empty-dashed {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* 交通方式图标网格（汽车 / 飞机 / 高铁火车 / 步行 / 轮船 一行五类） */
+.transport-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.transport-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 4px 2px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 12px;
+  min-height: 38px;
+}
+.transport-grid button:hover {
+  border-color: var(--border-strong);
+}
+.transport-grid button.active {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+.transport-grid .ico {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* 菜单 */
+.menu {
+  background: var(--surface-panel);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  padding: 6px;
+  min-width: 150px;
+  z-index: 20;
+}
+.menu button,
+.menu a {
+  width: 100%;
+  justify-content: flex-start;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.menu button:hover,
+.menu a:hover {
+  background: var(--surface-2);
+}
+
+/* 搜索候选下拉 */
+.candidates {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  background: var(--surface-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  max-height: 300px;
+  overflow: auto;
+  padding: 6px;
+  z-index: 30;
+}
+.candidate {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 9px 10px;
+  border-radius: 8px;
+  display: block;
+  cursor: pointer;
+}
+.candidate:hover {
+  background: var(--surface-2);
+}
+.candidate .t {
+  font-weight: 600;
+  font-size: 14px;
+}
+.candidate .s {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 统计数字 */
+.stat-num {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--primary-dark);
+}
+.stat-mini {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 路线卡片浮层 */
+.route-pop {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 300px;
+}
+
+/* 垂直工具栏 */
+.toolbar-v {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--surface-panel);
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: var(--shadow-sm);
+}
+.toolbar-v button,
+.toolbar-v label {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 16px;
+}
+.toolbar-v button:hover {
+  background: var(--surface-2);
+}
+.toolbar-v button.active {
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+}
+.toolbar-v .off {
+  opacity: 0.4;
+}
+
+/* 图例 */
+.legend {
+  background: var(--surface-panel);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  padding: 10px 12px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+}
+/* 细滚动条 */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #d8dde3;
+  border-radius: 3px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 缩略地图（卡片） */
+.thumb-map {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--map-land);
+}
+/* 卡片缩略图里的小号标记 */
+.pin.thumb-pin {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+  font-size: 0;
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.25);
+}
+
+/* 认证页 */
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 860px) {
+  .auth-shell {
+    grid-template-columns: 1fr !important;
+  }
+  .auth-side {
+    display: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .route-pop {
+    left: 8px;
+    right: 8px;
+    width: auto;
+  }
+  /* 行程详情：地图上半屏 + 底部抽屉 */
+  .trip-drawer {
+    left: 8px !important;
+    right: 8px !important;
+    top: auto !important;
+    bottom: 8px !important;
+    width: auto !important;
+    height: 56% !important;
+    border-radius: 18px;
+  }
+  .trip-toolbar,
+  .trip-brand,
+  .trip-topbar-right {
+    display: none !important;
+  }
+  .trip-info-card {
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    bottom: 58% !important;
+  }
+  .place-form-body {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: 220px 1fr !important;
+  }
+  .place-form-body > div:first-child {
+    min-height: 220px !important;
+  }
+  .import-step2 {
+    grid-template-columns: 1fr !important;
+  }
+  .settings-header {
+    padding: 10px 16px !important;
+  }
+  .drawer-handle {
+    display: block !important;
+  }
+}
+
+/* 手机端底部面板拖拽条 */
+.drawer-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-strong);
+  margin: 8px auto 0;
+}
+
+/* ============================================================
+   行程详情页重新设计（design_img/优化1）
+   结构：顶栏 64px + 左侧 360px 面板 + 右侧浮卡 + 地图工具
+   ============================================================ */
+.trip-shell {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.trip-map-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64px;
+  bottom: 0;
+  /* 裁掉滚出视口的地图标记：MapLibre 的 marker 是 absolute DOM 覆盖层，
+     不加裁剪会让 .trip-shell 产生溢出，scrollIntoView 等操作会把整页滚偏（内容上移、底部空白） */
+  overflow: hidden;
+}
+
+/* ---- 顶栏 ---- */
+.trip-topbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 64px;
+  background: var(--surface-panel);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  z-index: 40;
+}
+.trip-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  flex: none;
+}
+.trip-back {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--muted);
+  flex: none;
+}
+.trip-back:hover {
+  background: var(--surface-2);
+}
+.trip-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.trip-name {
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.trip-name-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trip-meta {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 14px;
+  margin-top: 1px;
+  flex-wrap: wrap;
+}
+.trip-meta b {
+  color: var(--text);
+  font-weight: 600;
+}
+.trip-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #4a5563;
+  cursor: pointer;
+}
+.icon-btn:hover {
+  background: var(--surface-2);
+}
+
+/* ---- 左侧面板 ---- */
+.trip-panel {
+  position: absolute;
+  left: 16px;
+  top: 80px;
+  bottom: 16px;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 15;
+  padding: 0;
+}
+.trip-panel-head {
+  padding: 16px 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.trip-panel-title {
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.count {
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.trip-panel-collapse {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.trip-panel-collapse:hover {
+  background: var(--surface-2);
+}
+/* 地图/行程操作按钮组：现与「地点/路线」页签同处一行右侧 */
+.tpt-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.tpt-btn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #5b6774;
+  cursor: pointer;
+  position: relative;
+}
+.tpt-btn:hover {
+  background: var(--surface-2);
+  color: var(--primary-dark);
+}
+.tpt-btn[data-active] {
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+}
+.tpt-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: transparent;
+}
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+}
+.trip-panel .trip-menu {
+  z-index: 22;
+}
+.trip-panel-search {
+  position: relative;
+  margin: 4px 16px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trip-panel-search .input {
+  flex: 1;
+  padding-right: 30px;
+}
+.trip-panel-search-clear {
+  position: absolute;
+  right: 54px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+}
+.trip-panel-filter {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 10px;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.trip-panel-filter:hover,
+.trip-panel-filter.active {
+  background: var(--primary-tint);
+  border-color: transparent;
+  color: var(--primary-dark);
+}
+.trip-panel-list {
+  flex: 1;
+  overflow: auto;
+  overflow-x: hidden;
+  padding: 2px 10px 10px;
+}
+.trip-panel-foot {
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+.trip-panel-foot .btn {
+  height: 40px;
+  width: 100%;
+  font-size: 14px;
+}
+.foot-stat {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.trip-panel-reopen {
+  position: absolute;
+  left: 16px;
+  top: 80px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  cursor: pointer;
+}
+/* ---- 地点列表 ---- */
+.plist-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 8px 6px 6px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+}
+.plist-row:hover {
+  background: #f7f9fa;
+}
+.plist-row.selected {
+  background: var(--primary-tint);
+  border-color: #bfe5dc;
+}
+.plist-row.dragging {
+  opacity: 0.4;
+}
+.plist-grip {
+  color: #c4cdd5;
+  cursor: grab;
+  display: inline-flex;
+  line-height: 0;
+  flex: none;
+}
+.plist-idx {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--primary);
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.plist-row.selected .plist-idx {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.plist-main {
+  flex: 1;
+  min-width: 0;
+}
+.plist-name {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.plist-sub {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--muted);
+  margin-top: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.plist-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c4cdd5;
+  flex: none;
+}
+.plist-time {
+  color: var(--primary-dark);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+/* 地点分类图标 emoji（替代原分类文字） */
+.plist-cat {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  line-height: 1;
+  flex: none;
+}
+.plist-more-wrap {
+  position: relative;
+  flex: none;
+}
+.plist-more {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  color: #98a3ae;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.plist-row:hover .plist-more,
+.plist-row.selected .plist-more {
+  opacity: 1;
+}
+.plist-more:hover {
+  background: #e9edf1;
+}
+.plist-row-menu {
+  position: absolute;
+  right: 0;
+  top: 34px;
+  z-index: 30;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 4px;
+  min-width: 140px;
+}
+.plist-row-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text);
+  white-space: nowrap;
+}
+.plist-row-menu button:hover {
+  background: var(--surface-2);
+}
+.plist-row-menu button.danger {
+  color: var(--error);
+}
+
+/* ---- 列表中的路线行（A → B） ---- */
+.plist-route {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 3px 8px 3px 33px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.plist-route:hover {
+  background: #f7f9fa;
+}
+.plist-route.active {
+  background: var(--primary-tint);
+}
+.plist-route-line {
+  position: absolute;
+  left: 41px;
+  top: -4px;
+  bottom: -4px;
+  width: 0;
+  border-left: 1.5px dashed #ccd6dd;
+  pointer-events: none;
+}
+.plist-route-ico {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: #5b6774;
+  flex: none;
+  position: relative;
+  z-index: 1;
+}
+.plist-route.active .plist-route-ico {
+  border-color: #bfe5dc;
+  color: var(--primary-dark);
+}
+.plist-route-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.plist-route-to {
+  font-size: 12.5px;
+  color: #46525e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.plist-route-arrow {
+  color: #9aa6b1;
+}
+.plist-route-meta {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* ---- 地图工具 / 缩放 / 图例 ---- */
+.trip-tools {
+  position: absolute;
+  right: 20px;
+  top: 80px;
+  z-index: 22;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.trip-tools button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: #4a5563;
+  cursor: pointer;
+}
+.trip-tools button:hover {
+  background: var(--surface-2);
+}
+.trip-tools button.active {
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+}
+.pop {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+}
+.pop-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.pop-check:hover {
+  background: var(--surface-2);
+}
+
+/* ---- 右侧浮卡 ---- */
+.trip-side-card {
+  position: absolute;
+  right: 80px;
+  bottom: 20px;
+  z-index: 25;
+  animation: side-card-in 0.14s ease-out;
+}
+@keyframes side-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.place-card-panel {
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  position: relative;
+}
+.card-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.card-close:hover {
+  background: var(--surface-2);
+}
+.place-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-right: 22px;
+}
+.cat-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-tint);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex: none;
+}
+.place-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.place-card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.place-card-meta {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.place-card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.place-card-notes {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.place-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.btn-danger-text {
+  border: 0;
+  background: transparent;
+  color: var(--error);
+  cursor: pointer;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.btn-danger-text:hover {
+  background: #fceeee;
+}
+.route-card-panel {
+  position: relative;
+}
+.route-fromto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.route-arrow {
+  color: var(--primary);
+  display: inline-flex;
+  flex: none;
+}
+.route-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.route-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.icon-soft {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.icon-soft:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.label-opt {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 12px;
+  margin-left: 4px;
+}
+.field-line {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---- 添加/编辑地点抽屉 ---- */
+.place-drawer {
+  position: absolute;
+  top: 64px;
+  right: 0;
+  bottom: 0;
+  width: 420px;
+  background: #fff;
+  z-index: 35;
+  box-shadow: -10px 0 34px rgba(16, 24, 40, 0.14);
+  display: flex;
+  flex-direction: column;
+  animation: drawer-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.place-drawer-head {
+  padding: 18px 20px 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.place-drawer-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+.place-drawer-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.place-drawer-head .card-close {
+  position: static;
+}
+.place-drawer-body {
+  flex: 1;
+  overflow: auto;
+  padding: 6px 20px 12px;
+}
+.place-drawer-foot {
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+}
+.place-drawer-foot .btn {
+  height: 40px;
+}
+.input-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  display: inline-flex;
+  pointer-events: none;
+  z-index: 1;
+}
+.input-search {
+  padding-left: 34px !important;
+  padding-right: 68px !important;
+}
+.place-drawer .input-search {
+  height: 42px;
+  font-size: 14px;
+}
+.input-search-hint {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--muted);
+}
+.place-cands {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  max-height: 280px;
+  overflow: auto;
+  padding: 4px;
+  z-index: 40;
+}
+.place-cand {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.place-cand:hover {
+  background: #f7fbfa;
+}
+.place-cand-pin {
+  color: var(--primary-dark);
+  display: inline-flex;
+  flex: none;
+}
+.place-cand-t {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.place-cand-s {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.place-cand-go {
+  margin-left: auto;
+  color: var(--primary-dark);
+  font-size: 12px;
+  flex: none;
+}
+.place-picked {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  border: 1px solid #bfe5dc;
+  background: #f3fbf9;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.place-picked-pin {
+  color: var(--primary-dark);
+  display: inline-flex;
+  flex: none;
+}
+.place-picked-t {
+  font-size: 14px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.place-picked-s {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.place-picked-change {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--primary-dark);
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  flex: none;
+}
+.place-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.place-link {
+  border: 0;
+  background: transparent;
+  color: var(--primary-dark);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.place-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+.seg-2 {
+  display: flex;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 3px;
+}
+.seg-2 button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 7px 0;
+  font-size: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.seg-2 button.active {
+  background: #fff;
+  color: var(--primary-dark);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+}
+.cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.cat-chips button {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cat-chips button.active {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+.place-more {
+  border-top: 1px dashed var(--border);
+  padding-top: 10px;
+  margin-top: 16px;
+}
+.place-more summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.place-more summary::-webkit-details-marker {
+  display: none;
+}
+.place-more summary::before {
+  content: "›";
+  display: inline-block;
+  transition: transform 0.15s;
+  color: #aeb7c0;
+}
+.place-more[open] summary::before {
+  transform: rotate(90deg);
+}
+.place-checkline {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.45;
+}
+.place-checkline input {
+  margin-top: 2px;
+  flex: none;
+}
+
+/* ---- 行程详情移动端 ---- */
+@media (max-width: 760px) {
+  .trip-map-layer {
+    top: 0;
+  }
+  .trip-topbar {
+    height: 56px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .trip-logo span {
+    display: none !important;
+  }
+  .trip-logo {
+    padding: 6px;
+  }
+  .trip-back {
+    display: none;
+  }
+  .trip-meta {
+    display: none;
+  }
+  .trip-name {
+    font-size: 15px;
+  }
+  .trip-actions {
+    gap: 6px;
+  }
+  .trip-actions .btn-primary {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .trip-tools {
+    display: none !important;
+  }
+  .trip-side-card {
+    right: 8px;
+    left: 8px;
+    bottom: calc(56% + 8px);
+  }
+  .trip-side-card .place-card-panel,
+  .trip-side-card .route-card-panel {
+    width: auto;
+    max-width: none;
+  }
+  .trip-panel-reopen {
+    top: 64px;
+  }
+  .trip-panel {
+    border-radius: 18px;
+  }
+  .trip-panel-head {
+    padding: 14px 14px 6px;
+  }
+  /* 添加/编辑地点、添加/编辑路线面板：手机端从底部弹出，高度随内容自适应
+     （内容过多时不超过 88vh，面板内部滚动），不再占满全屏 */
+  .place-drawer {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 88vh;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -10px 36px rgba(16, 24, 40, 0.2);
+    animation: sheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  /* 顶部拖拽提示条 */
+  .place-drawer::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--border-strong, #cbd3da);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .place-drawer-head {
+    padding-top: 24px;
+  }
+  .place-drawer-foot {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(36px);
+    opacity: 0.55;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+
+/* ============================================================
+   行程详情：顶栏操作、地点/路线页签、路线列表、标记旁浮卡
+   ============================================================ */
+/* 顶栏右上角：导入 / 导出 */
+.trip-actions {
+  margin-left: auto;
+}
+.topbar-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #4a5563;
+  font-size: 13px;
+  cursor: pointer;
+}
+.topbar-act:hover {
+  background: var(--surface-2);
+  color: var(--primary-dark);
+}
+
+/* 面板页签（地点 / 路线） */
+.trip-panel-head-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.trip-panel-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 3px;
+}
+.trip-panel-tabs button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.trip-panel-tabs button.active {
+  background: #fff;
+  color: var(--primary-dark);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+}
+.trip-panel-tabs .count {
+  background: rgba(14, 159, 138, 0.12);
+  color: var(--primary-dark);
+  font-size: 11px;
+  padding: 0 6px;
+  line-height: 16px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.trip-panel-tabs button.active .count {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* 路线列表 */
+.rlist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px 2px 8px;
+}
+/* 行高与地点行（.plist-row，46px）对齐：边框 2 + 上下 padding 5 + 主行 17.5 + 间距 3 + 副行 18，不足由 min-height 补齐 */
+.rlist-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 46px;
+  padding: 2.5px 7px 2.5px 5px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
+}
+.rlist-row:hover {
+  background: #f7f9fa;
+}
+.rlist-row.active {
+  border-color: #bfe5dc;
+  background: var(--primary-tint);
+  box-shadow: 0 0 0 3px rgba(14, 159, 138, 0.05);
+}
+/* 选中态：左侧 3px 主色竖条，与地图路线高亮呼应 */
+.rlist-row.active::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--primary);
+}
+/* 集合自定义线色：行首同位置的色条（未自定义时不显示）；选中态让位给主色条 */
+.rlist-colorbar {
+  position: absolute;
+  left: -1px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: transparent;
+}
+.rlist-colorbar.set {
+  background: var(--muted);
+}
+.rlist-row.active .rlist-colorbar {
+  opacity: 0;
+}
+/* 路线行复用地点行的三点菜单，但路线没有 hover 选中态，三点常显；行内多行文本时按钮保持垂直居中 */
+.rlist-row .plist-more-wrap {
+  align-self: center;
+}
+.rlist-row .plist-more {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  opacity: 1;
+}
+.rlist-row .plist-more:hover {
+  background: #eef1f4;
+  color: #4a5563;
+}
+.rlist-date {
+  flex: none;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: #46525e;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+}
+.rlist-date.muted {
+  color: var(--muted);
+  font-weight: 400;
+  background: transparent;
+  border: 1px dashed var(--border);
+}
+.rlist-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+/* 起点 → 终点：主行独占整行，起点优先完整显示，终点吃剩余空间 */
+.rlist-name {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+.rlist-from,
+.rlist-to {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 起点不收缩、最多 68%；终点占用剩余宽度，不足时才省略 */
+.rlist-from {
+  flex: 0 0 auto;
+  max-width: 68%;
+}
+.rlist-to {
+  flex: 1 1 auto;
+}
+.rlist-arrow {
+  flex: none;
+  color: #9aa6b1;
+  font-weight: 400;
+  font-size: 12px;
+  transform: translateY(-0.5px);
+}
+/* 副行：日期胶囊 + 交通图标与方式 + 距离 / 班次 */
+.rlist-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 18px;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.rlist-tx {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #5b6774;
+}
+.rlist-row.active .rlist-tx {
+  color: var(--primary-dark);
+}
+.rlist-sub-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 路线集合分组 */
+.rcolls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 2px 8px;
+}
+.rcoll {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  /* 不能裁剪：行/集合的三点菜单是绝对定位下拉，超出集合边界也要可见 */
+  overflow: visible;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.rcoll-over {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-tint);
+}
+/* 集合拖拽排序：头部手柄 + 拖动中的淡化/幽灵卡片 */
+.rcoll-grip {
+  flex: none;
+  width: 16px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: #c3ccd4;
+  cursor: grab;
+  border-radius: 6px;
+  touch-action: none;
+}
+.rcoll-grip:hover {
+  color: #8a97a2;
+  background: #e7ecef;
+}
+.rcoll-grip:active {
+  cursor: grabbing;
+}
+.rcoll-dragging {
+  opacity: 0.45;
+}
+.rcoll-drag-ghost {
+  box-shadow: var(--shadow);
+  background: #fff;
+  width: 300px;
+  max-width: 80vw;
+  cursor: grabbing;
+}
+.rcoll-drag-ghost .rcoll-head {
+  border-radius: 13px;
+}
+.rcoll-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px 6px 4px;
+  background: var(--surface-2);
+  border-radius: 13px 13px 0 0;
+}
+.rcoll.collapsed .rcoll-head {
+  border-radius: 13px;
+}
+.rcoll-fold {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border-radius: 6px;
+}
+.rcoll-fold:hover {
+  background: #e7ecef;
+}
+.rcoll-chev {
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s ease;
+}
+.rcoll-chev.open {
+  transform: rotate(90deg);
+}
+.rcoll-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 2px;
+}
+.rcoll-name-input {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 8px;
+  font-size: 13px;
+}
+/* 集合头部：连线颜色圆点（点击打开集合菜单） */
+.rcoll-color-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  margin-left: 2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+.rcoll-color-dot:hover {
+  border-color: var(--muted);
+  transform: scale(1.12);
+}
+.rcoll-color-dot.set {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+/* 集合菜单里的「连线颜色」区块 */
+.rcoll-menu {
+  min-width: 196px;
+}
+.rcoll-color-section {
+  margin: 2px 0;
+  padding: 6px 2px 8px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.rcoll-color-title {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 2px 6px 6px;
+}
+.rcoll-color-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  padding: 0 4px;
+}
+.plist-row-menu button.rcoll-color-swatch {
+  width: 22px;
+  height: 22px;
+  min-width: 0;
+  padding: 0;
+  justify-self: center;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: transform 0.1s;
+}
+.plist-row-menu button.rcoll-color-swatch:hover {
+  background: transparent;
+  transform: scale(1.1);
+}
+.plist-row-menu button.rcoll-color-swatch.active {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.rcoll-color-custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 8px 6px 4px;
+}
+.rcoll-color-custom input[type="color"] {
+  width: 34px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+.plist-row-menu button.rcoll-color-reset {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 6px;
+}
+.plist-row-menu button.rcoll-color-reset:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.plist-row-menu button.rcoll-color-reset:disabled:hover {
+  background: transparent;
+}
+.rcoll-count {
+  flex: none;
+  font-size: 11px;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 7px;
+  line-height: 18px;
+}
+.rcoll-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.rcoll-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.rcoll-icon:hover {
+  background: #e7ecef;
+  color: var(--primary-dark);
+}
+/* 集合路线已在地图上隐藏（眼睛关闭）：名称与色点淡化 */
+.rcoll-hidden .rcoll-name,
+.rcoll-hidden .rcoll-color-dot {
+  opacity: 0.45;
+}
+.rcoll-icon.rcoll-eye.off {
+  color: var(--muted);
+}
+.rcoll-actions .plist-more {
+  opacity: 1;
+}
+.rcoll-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+}
+.rcoll-empty {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  padding: 12px 8px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+.rcolls-new {
+  padding-top: 2px;
+}
+.rcoll-new-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--muted);
+}
+.rcoll-new-input .input {
+  border: none;
+  box-shadow: none;
+  padding-left: 0;
+  height: 34px;
+  background: transparent;
+}
+/* 路线行拖拽手柄：11px 淡色竖条，上下拉伸居中 */
+.rlist-grip {
+  flex: none;
+  width: 11px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d2d9df;
+  cursor: grab;
+  transition: color 0.12s;
+}
+.rlist-row:hover .rlist-grip {
+  color: #a9b4be;
+}
+.rlist-row.dragging {
+  border-style: dashed;
+  border-color: #bfe5dc;
+  background: #f7fbfa;
+  opacity: 0.55;
+}
+.rlist-drag-ghost {
+  padding: 9px 7px 10px 5px;
+  border-radius: 11px;
+  box-shadow: var(--shadow);
+  background: #fff;
+  width: 300px;
+  max-width: 80vw;
+}
+/* 添加路线弹窗内的集合选择 */
+.rcoll-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rcoll-pick-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 12.5px;
+  color: #46525e;
+}
+.rcoll-pick-item.active {
+  border-color: #bfe5dc;
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+/* 选中对象详情卡：固定停靠在地图右下角空白区（不跟随锚点，避免遮挡主要地理范围） */
+.trip-dock-card {
+  position: absolute;
+  right: 160px;
+  bottom: 20px;
+  z-index: 26;
+  max-width: calc(100% - 180px);
+  max-height: calc(100% - 40px);
+  display: flex;
+  flex-direction: column;
+  animation: dock-in 0.16s ease-out;
+}
+@keyframes dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.trip-dock-card > .card {
+  box-shadow: 0 8px 28px rgba(16, 24, 40, 0.16), 0 2px 6px rgba(16, 24, 40, 0.08);
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.trip-dock-card .place-card-panel,
+.trip-dock-card .route-card-panel {
+  width: 340px;
+  max-width: calc(100vw - 32px);
+}
+
+@media (max-width: 760px) {
+  .trip-actions {
+    gap: 6px;
+  }
+  .topbar-act {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  .topbar-act span {
+    display: none;
+  }
+  .trip-panel-tabs button {
+    padding: 5px 8px;
+  }
+  /* 手机端：详情卡替换底部抽屉（地图上半屏保持可见） */
+  .trip-drawer.mobile-detail-open {
+    visibility: hidden;
+  }
+  .trip-dock-card {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    z-index: 45;
+    max-width: none;
+    max-height: calc(56% - 16px);
+  }
+  .trip-dock-card > .card {
+    border-radius: 18px;
+  }
+  .trip-dock-card .place-card-panel,
+  .trip-dock-card .route-card-panel {
+    width: 100%;
+    max-width: none;
+  }
+  /* 内容超出抽屉高度时压缩网格，并让底部操作按钮始终可见 */
+  .trip-dock-card .transport-grid button {
+    min-height: 36px;
+    padding: 4px 2px;
+  }
+  .trip-dock-card .route-card-actions {
+    position: sticky;
+    bottom: -16px;
+    margin-bottom: -16px;
+    padding: 10px 0 16px;
+    background: var(--surface-panel);
+  }
+}
+
+/* ============================================================
+   添加路线 · 端点选择器与「搜索临时地点」（优化2）
+   依据：design_img/优化2/优化-设计说明.md
+   ============================================================ */
+.chip.tmp {
+  background: #fbf1df;
+  border-color: transparent;
+  color: #9a6a12;
+  font-size: 10px;
+  padding: 0 5px;
+  line-height: 16px;
+  font-weight: 500;
+  flex: none;
+}
+
+/* 端点选择器（闭合态） */
+.route-picker-field {
+  position: relative;
+  margin: 0;
+}
+.route-picker-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.route-picker-btn:hover {
+  border-color: #bfe5dc;
+  background: #fbfefd;
+}
+.route-picker-btn.open {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(14, 159, 138, 0.12);
+  background: #fff;
+}
+.route-picker-btn.error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.1);
+}
+.route-picker-avatar {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.route-picker-avatar.tmp {
+  background: #fbf1df;
+  color: #9a6a12;
+}
+.route-picker-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.route-picker-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.route-picker-name-text {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.route-picker-sub {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mini-link {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: var(--primary-dark);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+.mini-link:hover {
+  background: var(--primary-tint);
+}
+.route-picker-chev {
+  flex: none;
+  color: var(--muted);
+  display: inline-flex;
+  transition: transform 0.18s;
+}
+.route-picker-btn.open .route-picker-chev {
+  transform: rotate(180deg);
+}
+
+/* 端点选择面板 */
+.route-picker-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 60;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(16, 24, 40, 0.16);
+  overflow: hidden;
+  animation: rp-pop 0.16s ease;
+}
+@keyframes rp-pop {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.route-picker-search {
+  position: relative;
+  padding: 10px 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.route-picker-search .input-search-icon {
+  left: 21px;
+}
+.route-picker-search input {
+  height: 38px;
+  padding-left: 34px !important;
+  padding-right: 68px !important;
+  font-size: 13px;
+}
+.route-picker-search .input-search-hint {
+  right: 18px;
+}
+.route-picker-scroll {
+  max-height: 330px;
+  overflow: auto;
+}
+.rp-group + .rp-group {
+  border-top: 1px solid var(--border);
+}
+.rp-group-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 10px 12px 4px;
+}
+.rp-count {
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 0 7px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.rp-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  min-height: 52px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.rp-item:hover,
+.rp-item.active {
+  background: #f5faf8;
+}
+.rp-idx {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--primary);
+  color: var(--primary-dark);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.rp-pin {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--primary-dark);
+}
+.rp-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.rp-t {
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rp-t.has-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rp-t-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.rp-s {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rp-go {
+  flex: none;
+  font-size: 12px;
+  color: var(--primary-dark);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.rp-item:hover .rp-go,
+.rp-item.active .rp-go {
+  opacity: 1;
+}
+.rp-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 6px 12px 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #fbf7ee;
+  color: #8a6a1f;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.rp-note svg {
+  flex: none;
+  margin-top: 2px;
+}
+.rp-empty {
+  padding: 22px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.rp-link {
+  border: 0;
+  background: transparent;
+  color: var(--primary-dark);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 弹窗内提示条 */
+.inline-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #f5f8fb;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.inline-tip svg {
+  flex: none;
+  margin-top: 1px;
+}
+.inline-tip.tmp {
+  background: #fbf7ee;
+  color: #8a6a1f;
+}
+.inline-tip b {
+  font-weight: 600;
+}
+
+/* 地图预览：临时端点（菱形 + 虚线环 + 标签） */
+.pin-temp {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+.pin-temp::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  transform: rotate(45deg);
+  background: var(--primary);
+  border: 2.2px solid #fff;
+  border-radius: 3px;
+  box-shadow: 0 0 0 4px rgba(14, 159, 138, 0.12);
+}
+.pin-temp::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1.6px dashed rgba(14, 159, 138, 0.9);
+  border-radius: 50%;
+}
+.pin-temp-label {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  color: #8a6a1f;
+  box-shadow: var(--shadow-sm);
+}
+
+/* 保存后的临时端点：无标签菱形（外层容器承载尺寸，供高德计算锚点） */
+.pin-temp-saved-wrap {
+  width: 10px;
+  height: 10px;
+}
+.pin-temp-saved {
+  display: block;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg) scale(var(--pin-scale, 1));
+  /* 填充色取相连路线线色（--pin-c，由地图组件按地点设置），缺省用主色 */
+  background: var(--pin-c, var(--primary));
+  border: 2px solid #fff;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px rgba(14, 159, 138, 0.16), 0 1px 4px rgba(16, 24, 40, 0.25);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pin-c, var(--primary)) 20%, transparent), 0 1px 4px rgba(16, 24, 40, 0.25);
+}
+
+/* 地图图例（预览时） */
+.map-legend {
+  position: absolute;
+  left: 420px;
+  bottom: 20px;
+  z-index: 24;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 9px 12px;
+  font-size: 12px;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.map-legend .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.legend-diamond {
+  width: 11px;
+  height: 11px;
+  transform: rotate(45deg);
+  background: var(--primary);
+  border-radius: 2px;
+}
+.legend-dash {
+  width: 20px;
+  border-top: 2px dashed var(--route-plane);
+}
+
+/* 路线列表中的临时地点徽章（固定在副行末尾，不撑高） */
+.rlist-tmp {
+  flex: none;
+  margin-left: 0;
+  font-size: 11px;
+  padding: 0 6px;
+}
+
+/* 路线详情卡端点名称（含临时徽章） */
+.route-endpoint-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 120px;
+}
+.route-endpoint-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .map-legend {
+    display: none;
+  }
+  .route-picker-panel {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    max-height: 70vh;
+  }
+  .route-picker-scroll {
+    max-height: 52vh;
+  }
+  .rp-item {
+    min-height: 48px;
+  }
+}
+
+/* 自绘日期选择器（替代原生 input[type=date]） */
+.date-field {
+  position: relative;
+  width: 100%;
+}
+.date-field-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: var(--muted);
+  font: inherit;
+}
+.date-field-btn:hover {
+  border-color: #bfe5dc;
+  background: #fbfefd;
+}
+.date-field-btn.open {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(14, 159, 138, 0.14);
+  background: var(--surface-panel);
+}
+.date-field-btn > svg {
+  flex: none;
+}
+.df-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.df-placeholder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.date-field-panel {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 70;
+  width: 288px;
+  max-width: calc(100vw - 24px);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(16, 24, 40, 0.16);
+  padding: 10px 12px 8px;
+  animation: rp-pop 0.16s ease;
+}
+.date-field-panel.up {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: bottom;
+}
+.df-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.df-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.df-title-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.df-title-btn {
+  border: 0;
+  background: transparent;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.df-title-btn:hover {
+  background: var(--surface-2);
+}
+.df-month-grid,
+.df-year-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 6px 0 2px;
+}
+.df-opt {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.df-opt:hover:not(.sel) {
+  background: var(--surface-2);
+}
+.df-opt.sel {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+.df-nav {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.df-nav:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.df-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin: 2px 0 4px;
+}
+.df-week span {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 2px 0;
+}
+.df-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.df-cell {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.df-cell.empty {
+  cursor: default;
+}
+.df-cell:hover:not(.empty):not(.sel) {
+  background: var(--surface-2);
+}
+.df-cell.today {
+  box-shadow: inset 0 0 0 1px var(--primary);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+.df-cell.sel {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+.df-cell.sel.today {
+  box-shadow: none;
+}
+.df-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.df-link {
+  border: 0;
+  background: transparent;
+  color: var(--primary-dark);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.df-link:hover {
+  background: var(--primary-tint);
+}
+@media (max-width: 760px) {
+  .date-field-panel {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    top: 50%;
+    width: auto;
+    max-width: none;
+    transform: translateY(-50%);
+  }
+  .date-field-panel.up {
+    top: 50%;
+    bottom: auto;
+  }
+}
+
+/* ============================================================
+   右下角底图切换（高德 / 百度 / 腾讯 / OSM）
+   ============================================================ */
+.map-provider {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.map-provider-btn {
+  position: relative;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-panel);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.map-provider-btn:hover {
+  background: var(--surface-2);
+}
+.map-provider-btn[data-active] {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+.map-provider-menu {
+  position: relative;
+  z-index: 29;
+  min-width: 176px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+  animation: dock-in 0.14s ease-out;
+}
+.map-provider-title {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 4px 8px 6px;
+}
+.map-provider-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+}
+.map-provider-item:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.map-provider-item[data-active] {
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+.map-provider-item:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.map-provider-name {
+  flex: 1;
+}
+.map-provider-badge {
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+@media (max-width: 760px) {
+  .map-provider {
+    right: 12px;
+    /* 手机端底部抽屉高 56vh，放在其上方，避免被抽屉盖住 */
+    bottom: calc(56% + 44px);
+  }
+  .map-provider-btn {
+    padding: 0 10px;
+  }
+  .map-provider-btn span {
+    display: none;
+  }
+}
+
+/* 腾讯地图 DOM 覆盖层（地点/标签）：不依赖腾讯图标精灵图集 */
+.tm-pin-layer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  /* 腾讯内部覆盖层 z-index 为 1000；本层需在其之上（父容器已建立独立层叠上下文） */
+  z-index: 9999;
+}
+.tm-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: left, top;
+}
+.tm-pin > * {
+  pointer-events: auto;
+}
+
+/* ============================================================
+   机票图片上传与预览（RouteForm）
+   ============================================================ */
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.ticket-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+}
+.ticket-thumb {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f3f5f7;
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+}
+.ticket-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ticket-thumb-loading {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ticket-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(20, 27, 38, 0.72);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.ticket-remove:hover {
+  background: var(--error);
+}
+.ticket-add {
+  aspect-ratio: 1 / 1;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  background: #fafbfc;
+}
+.ticket-add:hover {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+  background: var(--primary-tint);
+}
+.ticket-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(10, 14, 20, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  cursor: zoom-out;
+}
+.ticket-lightbox-img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  object-fit: contain;
+  cursor: default;
+}
+.ticket-lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.ticket-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+/* 多张机票图片：左右切换箭头 + 底部「当前 / 总数」 */
+.ticket-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 1;
+}
+.ticket-lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.ticket-lightbox-nav.prev {
+  left: 16px;
+}
+.ticket-lightbox-nav.next {
+  right: 16px;
+}
+.ticket-lightbox-count {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .ticket-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ticket-lightbox {
+    padding: 12px;
+  }
+  .ticket-lightbox-nav {
+    width: 40px;
+    height: 40px;
+  }
+  .ticket-lightbox-nav.prev {
+    left: 8px;
+  }
+  .ticket-lightbox-nav.next {
+    right: 8px;
+  }
+}
+
+/* ============================================================
+   航线只读详情卡（RouteDetailCard）：查看航班/机票，不进编辑表单
+   ============================================================ */
+.route-detail-panel {
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+}
+.rvd-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 26px;
+  min-height: 24px;
+}
+.rvd-transport {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+.rvd-carrier {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rvd-route {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.rvd-end {
+  flex: 1;
+  min-width: 0;
+}
+.rvd-end-to {
+  text-align: right;
+}
+.rvd-time {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.rvd-place {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rvd-mid {
+  flex: none;
+  display: inline-flex;
+  color: var(--primary);
+}
+.rvd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.rvd-tickets {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+.rvd-tickets-title {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.rvd-tickets-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 2px;
+  border-radius: 999px;
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  font-size: 11px;
+  font-weight: 700;
+}
+.rvd-ticket-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.rvd-empty-tickets {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+.rvd-hint {
+  font-size: 12px;
+  color: var(--muted);
+}

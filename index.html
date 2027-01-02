@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>私人旅行地图</title>
+<link rel="stylesheet" href="./assets/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="./assets/app.css">
+</head>
+<body data-asset-base="./">
+
+<div style="min-height:100vh;display:flex;flex-direction:column;background:var(--bg-page)">
+  <header style="position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:12px 28px;background:rgba(245,246,248,0.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)">
+    <a href="./" style="text-decoration:none;color:inherit" aria-label="TravelMap"><span style="display:inline-flex;align-items:center;gap:8px"><span style="width:30px;height:30px;border-radius:8.4px;background:linear-gradient(150deg, #13b39b 0%, #0b7c6c 100%);display:inline-flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 2px 6px rgba(14,159,138,0.35);flex-shrink:0"><svg width="19.8" height="19.8" viewBox="0 0 24 24" fill="none" aria-hidden style="display:inline-block;vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 14.5c2-3 3.6-4.5 5.6-4.5 1.4 0 2.3.9 3 1.6M9 17.2c1.6-2.3 3-3.4 4.6-3.4 1 0 1.7.5 2.4 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.5" cy="8.6" r="1.3" fill="currentColor"/></svg></span><b style="font-size:17px;letter-spacing:0.2px;color:var(--text);font-weight:700">Travel<span style="color:var(--primary-dark)">Map</span></b></span></a>
+    <div style="flex:1;min-width:0;display:flex;justify-content:center">
+      <div style="display:flex;align-items:center;gap:8px;width:100%;max-width:380px;background:var(--surface-panel);border:1px solid var(--border);border-radius:999px;padding:7px 14px">
+        <span style="color:var(--muted)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden style="display:inline-block;vertical-align:middle;flex-shrink:0"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <input id="tm-search" autocomplete="off" style="flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:14px;color:var(--text)" placeholder="搜索行程或地点">
+        <button id="tm-search-clear" class="btn-text" style="padding:2px;line-height:0;display:none" aria-label="清除搜索"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main style="flex:1;width:100%;max-width:1140px;margin:0 auto;padding:26px 28px 56px">
+    <div style="display:flex;align-items:center;margin-bottom:20px">
+      <h1 style="font-size:22px;font-weight:700;margin:0">我的行程 <span class="muted" style="font-size:15px;font-weight:400">(0)</span></h1>
+    </div>
+    <div id="tm-trip-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px"></div>
+    <div id="tm-trip-empty" style="display:none"></div>
+  </main>
+</div>
+<script type="application/json" id="tm-data">{"origin":"https://auth.hz-bin.cn","release":"610812c2-aed8-43d3-81b6-11689f985f6a"}</script>
+<script src="./assets/maplibre/maplibre-gl-csp.js"></script>
+<script src="./assets/unlock.js"></script>
+</body>
+</html>
