@@ -154,6 +154,7 @@
       var project = function () {
         return { x: 0, y: 0 };
       };
+      var spanDeg = 0;
       if (allPts.length > 0) {
         var lats = allPts.map(function (p) {
           return p.lat;
@@ -167,6 +168,7 @@
           maxLng = Math.max.apply(null, lngs);
         var spanLat = Math.max(maxLat - minLat, 0.0008);
         var spanLng = Math.max(maxLng - minLng, 0.0008);
+        spanDeg = Math.max(spanLat, spanLng);
         var s = Math.min((width - pad * 2) / spanLng, (height - pad * 2) / spanLat);
         var offX = (width - spanLng * s) / 2;
         var offY = (height - spanLat * s) / 2;
@@ -174,6 +176,8 @@
           return { x: offX + (p.lng - minLng) * s, y: height - (offY + (p.lat - minLat) * s) };
         };
       }
+      // 标记点大小随视野地理跨度自适应，范围越大点越小（与主站一致）
+      var pinScale = getThumbPinScale(spanDeg);
       var mapped = pts.map(function (p) {
         var q = project(p);
         return { x: q.x, y: q.y, visited: p.status === "visited" };
@@ -256,10 +260,12 @@
           '" cy="' +
           m.y +
           '" r="' +
-          (i === 0 ? 5 : 4.5) +
+          (i === 0 ? 5 : 4.5) * pinScale +
           '" fill="' +
           (m.visited ? "#0e9f8a" : "#ffffff") +
-          '" stroke="#0e9f8a" stroke-width="2.4"/>';
+          '" stroke="#0e9f8a" stroke-width="' +
+          2.4 * Math.max(pinScale, 0.7) +
+          '"/>';
       });
       if (mapped.length === 0 && mappedLines.length === 0) {
         h +=
@@ -277,12 +283,124 @@
       return h;
     }
 
+    // ---------- 缩略图烘焙缓存（localStorage）：首次渲染后存成图片，下次直接贴图秒出 ----------
+    var THUMB_CACHE_PREFIX = "travelmap:thumb:v1:";
+
+    /** 缩略图标记直径：按视野地理跨度自适应，范围越大点越小（8~16px） */
+    function thumbPinSize(spanDeg) {
+      if (spanDeg > 20) return 8;
+      if (spanDeg > 8) return 10;
+      if (spanDeg > 2) return 12;
+      if (spanDeg > 0.5) return 14;
+      return 16;
+    }
+    /** SVG 缩略图的点半径缩放系数（相对 16px） */
+    function getThumbPinScale(spanDeg) {
+      return thumbPinSize(spanDeg) / 16;
+    }
+    function thumbHash(s) {
+      var h = 5381;
+      for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+      return (h >>> 0).toString(36);
+    }
+    function thumbContentKey(t) {
+      var places = t.preview || [];
+      var lines = t.route_preview || [];
+      return (
+        places
+          .map(function (p) {
+            return p.lat + "," + p.lng + "," + (p.status || "");
+          })
+          .join("|") +
+        "#" +
+        lines
+          .map(function (l) {
+            return (
+              l.color +
+              (l.dash ? 1 : 0) +
+              ":" +
+              l.points
+                .map(function (p) {
+                  return p.join(",");
+                })
+                .join(";")
+            );
+          })
+          .join("|")
+      );
+    }
+    function thumbCacheKey(t) {
+      return THUMB_CACHE_PREFIX + thumbHash((DATA.style_url || "") + "\n" + thumbContentKey(t));
+    }
+    function readThumbCache(t) {
+      try {
+        var raw = window.localStorage.getItem(thumbCacheKey(t));
+        if (!raw) return null;
+        var e = JSON.parse(raw);
+        if (!e || typeof e.src !== "string" || e.src.indexOf("data:image/") !== 0) return null;
+        if (!e.pins || !e.pins.length) e.pins = [];
+        return e;
+      } catch (err) {
+        return null;
+      }
+    }
+    function writeThumbCache(t, entry) {
+      var key = thumbCacheKey(t);
+      try {
+        window.localStorage.setItem(key, JSON.stringify(entry));
+        return;
+      } catch (err) {}
+      try {
+        var stale = [];
+        for (var i = 0; i < window.localStorage.length; i++) {
+          var k = window.localStorage.key(i);
+          if (k && k.indexOf(THUMB_CACHE_PREFIX) === 0) stale.push(k);
+        }
+        stale.forEach(function (k) {
+          window.localStorage.removeItem(k);
+        });
+        window.localStorage.setItem(key, JSON.stringify(entry));
+      } catch (err) {}
+    }
+    function cachedThumbHtml(entry) {
+      var size = entry.pinSize || 16;
+      var pins = (entry.pins || [])
+        .map(function (p) {
+          return (
+            '<span aria-hidden class="pin thumb-pin' +
+            (p.visited ? " visited" : "") +
+            '" style="position:absolute;left:' +
+            p.x +
+            "px;top:" +
+            p.y +
+            "px;width:" +
+            size +
+            "px;height:" +
+            size +
+            'px;transform:translate(-50%,-50%);pointer-events:none"></span>'
+          );
+        })
+        .join("");
+      return (
+        '<div class="thumb-map" style="width:100%;height:100%;position:relative;background:var(--map-land)">' +
+        '<img src="' +
+        entry.src +
+        '" alt="" draggable="false" style="width:100%;height:100%;display:block;object-fit:cover">' +
+        pins +
+        "</div>"
+      );
+    }
+
     function thumbHtml(t, i) {
       var places = t.preview || [];
       var lines = t.route_preview || [];
       var hasContent = places.length > 0 || lines.length > 0;
       var inner;
-      if (hasContent) {
+      var baked = hasContent ? readThumbCache(t) : null;
+      if (hasContent && baked) {
+        // 命中烘焙缓存：直接贴图，不初始化地图
+        inner = cachedThumbHtml(baked);
+      } else if (hasContent) {
         inner =
           '<div class="thumb-map" data-thumb="' +
           i +
@@ -431,28 +549,32 @@
         maxLng = Math.max.apply(null, lngs);
       var minLat = Math.min.apply(null, lats),
         maxLat = Math.max.apply(null, lats);
+      var pinSize = thumbPinSize(Math.max(maxLng - minLng, maxLat - minLat));
       var ph = el.firstElementChild; // 「地图预览」占位，地图加载完成后移除
       var map = new lib.Map({
         container: el,
         style: DATA.style_url,
         interactive: false,
         attributionControl: false,
+        // 便于把画布烘焙成缩略图缓存
+        preserveDrawingBuffer: true,
         center: [(minLng + maxLng) / 2, (minLat + maxLat) / 2],
         zoom: 4,
       });
       var markers = [];
-      map.on("load", function () {
-        if (lngs.length > 1 && (maxLng > minLng || maxLat > minLat)) {
-          map.fitBounds(
-            [
-              [minLng, minLat],
-              [maxLng, maxLat],
-            ],
-            { padding: 26, maxZoom: 12, duration: 0 }
-          );
-        } else {
-          map.jumpTo({ center: [minLng, minLat], zoom: 11 });
-        }
+      // 相机适配不依赖样式与瓦片，创建后立即执行，避免等 load 才缩放
+      if (lngs.length > 1 && (maxLng > minLng || maxLat > minLat)) {
+        map.fitBounds(
+          [
+            [minLng, minLat],
+            [maxLng, maxLat],
+          ],
+          { padding: 26, maxZoom: 12, duration: 0 }
+        );
+      } else {
+        map.jumpTo({ center: [minLng, minLat], zoom: 11 });
+      }
+      map.once("style.load", function () {
         if (lines.length) {
           map.addSource("thumb-routes", {
             type: "geojson",
@@ -526,9 +648,27 @@
         places.forEach(function (p) {
           var mEl = document.createElement("div");
           mEl.className = "pin thumb-pin" + (p.status === "visited" ? " visited" : "");
+          mEl.style.width = pinSize + "px";
+          mEl.style.height = pinSize + "px";
           markers.push(new lib.Marker({ element: mEl, anchor: "center" }).setLngLat([p.lng, p.lat]).addTo(map));
         });
         if (ph && ph.parentNode === el) ph.parentNode.removeChild(ph);
+
+        // 瓦片全部就绪后把底图 + 路线烘焙成图片缓存，连同标记点屏幕坐标一起存
+        map.once("idle", function () {
+          try {
+            var src = map.getCanvas().toDataURL("image/png");
+            var pins = places.map(function (p) {
+              var pt = map.project([p.lng, p.lat]);
+              return {
+                x: Math.round(pt.x * 10) / 10,
+                y: Math.round(pt.y * 10) / 10,
+                visited: p.status === "visited",
+              };
+            });
+            writeThumbCache(t, { src: src, pins: pins, pinSize: pinSize });
+          } catch (err) {}
+        });
       });
       createdThumbs.push(function () {
         markers.forEach(function (m) {
@@ -874,7 +1014,9 @@
         '" data-collection-id="' +
         esc(c.id) +
         '">' +
-        '<div class="rcoll-head">' +
+        '<div class="rcoll-head" data-act="fold" title="' +
+        (collapsed ? "点击展开集合" : "点击收起集合") +
+        '">' +
         '<button class="rcoll-fold" data-act="fold" aria-label="' +
         (collapsed ? "展开集合" : "收起集合") +
         '"><span class="rcoll-chev' +

@@ -2498,6 +2498,7 @@ a {
   padding: 6px 6px 6px 4px;
   background: var(--surface-2);
   border-radius: 13px 13px 0 0;
+  cursor: pointer;
 }
 .rcoll.collapsed .rcoll-head {
   border-radius: 13px;
